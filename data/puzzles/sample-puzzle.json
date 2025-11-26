@@ -1,0 +1,72 @@
+{
+  "id": "sample-puzzle",
+  "title": "The Neighborhood",
+  "description": "Five neighbors live on the same street. Figure out which house each person lives in and what color their house is.",
+  "categories": [
+    {
+      "id": "person",
+      "name": "Person",
+      "items": [
+        { "id": "alice", "name": "Alice" },
+        { "id": "bob", "name": "Bob" },
+        { "id": "carol", "name": "Carol" },
+        { "id": "david", "name": "David" },
+        { "id": "eve", "name": "Eve" }
+      ]
+    },
+    {
+      "id": "house",
+      "name": "House Number",
+      "items": [
+        { "id": "h1", "name": "House 1" },
+        { "id": "h2", "name": "House 2" },
+        { "id": "h3", "name": "House 3" },
+        { "id": "h4", "name": "House 4" },
+        { "id": "h5", "name": "House 5" }
+      ]
+    },
+    {
+      "id": "color",
+      "name": "House Color",
+      "items": [
+        { "id": "red", "name": "Red" },
+        { "id": "blue", "name": "Blue" },
+        { "id": "green", "name": "Green" },
+        { "id": "yellow", "name": "Yellow" },
+        { "id": "white", "name": "White" }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue1",
+      "text": "Alice lives in the red house."
+    },
+    {
+      "id": "clue2",
+      "text": "Bob does not live in House 1 or House 5."
+    },
+    {
+      "id": "clue3",
+      "text": "The green house is immediately to the left of the white house."
+    },
+    {
+      "id": "clue4",
+      "text": "Carol lives in House 3."
+    },
+    {
+      "id": "clue5",
+      "text": "David's house is yellow."
+    },
+    {
+      "id": "clue6",
+      "text": "Eve does not live next to Alice."
+    },
+    {
+      "id": "clue7",
+      "text": "The blue house is House 2."
+    }
+  ],
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "version": "1.0.0"
+}

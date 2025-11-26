@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Grid Puzzle Solver</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/grid.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header>
+    <h1>Logic Grid Puzzle Solver</h1>
+  </header>
+  
+  <main>
+    <section id="puzzle-controls">
+      <div id="file-controls">
+        <button id="load-btn">Load Puzzle</button>
+        <button id="save-btn" disabled>Save Progress</button>
+        <button id="reset-btn" disabled>Reset</button>
+      </div>
+      <div id="puzzle-info">
+        <span id="puzzle-title">No puzzle loaded</span>
+      </div>
+    </section>
+
+    <section id="puzzle-container">
+      <aside id="clues-panel">
+        <h2>Clues</h2>
+        <ul id="clues-list"></ul>
+      </aside>
+      
+      <div id="grid-container">
+        <p id="grid-placeholder">Load a puzzle to begin solving</p>
+      </div>
+    </section>
+
+    <section id="status-bar">
+      <span id="status-message"></span>
+      <span id="progress-info"></span>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-content">
+      <button id="modal-close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

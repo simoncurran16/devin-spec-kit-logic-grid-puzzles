@@ -1,0 +1,184 @@
+/* Grid styles for Logic Grid Puzzle Solver */
+
+.logic-grid {
+  display: inline-block;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.logic-grid table {
+  border-collapse: collapse;
+}
+
+/* Category headers */
+.category-header {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+/* Item labels */
+.item-label {
+  background-color: #f1f5f9;
+  padding: 0.375rem 0.5rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.item-label.row-label {
+  text-align: right;
+}
+
+.item-label.col-label {
+  text-align: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  height: 80px;
+}
+
+/* Grid cells */
+.grid-cell {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  text-align: center;
+  vertical-align: middle;
+  transition: background-color 0.1s ease;
+  user-select: none;
+}
+
+.grid-cell:hover {
+  background-color: #e0f2fe;
+}
+
+/* Cell states */
+.grid-cell.unknown {
+  background-color: white;
+}
+
+.grid-cell.confirmed {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.grid-cell.confirmed::after {
+  content: "O";
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+
+.grid-cell.eliminated {
+  background-color: #fee2e2;
+  color: var(--danger-color);
+}
+
+.grid-cell.eliminated::after {
+  content: "X";
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+
+/* Propagated changes highlight */
+.grid-cell.just-changed {
+  animation: highlight-change 0.5s ease;
+}
+
+@keyframes highlight-change {
+  0% {
+    box-shadow: 0 0 0 3px var(--warning-color);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+/* Sub-grid separators */
+.grid-cell.subgrid-right {
+  border-right: 2px solid #94a3b8;
+}
+
+.grid-cell.subgrid-bottom {
+  border-bottom: 2px solid #94a3b8;
+}
+
+/* Warning/error states */
+.grid-cell.warning {
+  background-color: #fef3c7 !important;
+  border-color: var(--warning-color);
+}
+
+.grid-cell.error {
+  background-color: #fee2e2 !important;
+  border-color: var(--danger-color);
+}
+
+/* Grid section dividers */
+.grid-section {
+  margin-bottom: 1rem;
+}
+
+.grid-section-header {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* Legend */
+.grid-legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.legend-swatch {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.legend-swatch.confirmed {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.legend-swatch.eliminated {
+  background-color: #fee2e2;
+  color: var(--danger-color);
+}
+
+.legend-swatch.unknown {
+  background-color: white;
+}
+
+/* Keyboard focus */
+.grid-cell:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+/* Disabled state */
+.grid-cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
