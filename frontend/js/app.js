@@ -1,7 +1,7 @@
-import { listPuzzles, getPuzzle, getState, saveState, resetState } from './api.js';
+import { listPuzzles, getPuzzle, getState, saveState, resetState, createPuzzle, importPuzzle } from './api.js';
 import { setPuzzle, getPuzzle as getCurrentPuzzle, getGrid, setGrid, reset as resetLocalState } from './state.js';
 import { initGrid, renderGrid, updateGridFromState } from './grid.js';
-import { initUI, renderClues, showPuzzleList, showAlert } from './ui.js';
+import { initUI, renderClues, showPuzzleList, showAlert, showCreatePuzzleForm, showImportPuzzleForm } from './ui.js';
 
 let loadBtn, saveBtn, resetBtn;
 let puzzleTitle, statusMessage, progressInfo;
@@ -33,19 +33,42 @@ async function handleLoad() {
   try {
     updateStatus('Loading puzzles...');
     const puzzles = await listPuzzles();
-    
-    if (puzzles.length === 0) {
-      await loadDefaultPuzzle();
-    } else if (puzzles.length === 1) {
-      await loadPuzzle(puzzles[0].id);
-    } else {
-      showPuzzleList(puzzles, loadPuzzle);
-    }
+    showPuzzleList(puzzles, loadPuzzle, handleCreate, handleImport);
   } catch (error) {
     console.error('Failed to load puzzles:', error);
     updateStatus(`Error: ${error.message}`);
     showAlert('Failed to load puzzles. Is the backend running?', 'error');
   }
+}
+
+function handleCreate() {
+  showCreatePuzzleForm(async (puzzleData) => {
+    try {
+      updateStatus('Creating puzzle...');
+      const puzzle = await createPuzzle(puzzleData);
+      showAlert(`Puzzle "${puzzle.title}" created successfully!`, 'success');
+      await loadPuzzle(puzzle.id);
+    } catch (error) {
+      console.error('Failed to create puzzle:', error);
+      updateStatus(`Error: ${error.message}`);
+      showAlert(`Failed to create puzzle: ${error.message}`, 'error');
+    }
+  });
+}
+
+function handleImport() {
+  showImportPuzzleForm(async (puzzleData) => {
+    try {
+      updateStatus('Importing puzzle...');
+      const puzzle = await importPuzzle(puzzleData);
+      showAlert(`Puzzle "${puzzle.title}" imported successfully!`, 'success');
+      await loadPuzzle(puzzle.id);
+    } catch (error) {
+      console.error('Failed to import puzzle:', error);
+      updateStatus(`Error: ${error.message}`);
+      showAlert(`Failed to import puzzle: ${error.message}`, 'error');
+    }
+  });
 }
 
 async function loadDefaultPuzzle() {

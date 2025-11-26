@@ -279,3 +279,77 @@
   opacity: 1;
   visibility: visible;
 }
+
+/* Puzzle actions */
+.puzzle-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.puzzle-actions .btn {
+  flex: 1;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Category input sections */
+.category-input {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.category-input h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.category-input .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.category-input small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Create/Import puzzle forms */
+.create-puzzle-form,
+.import-puzzle-form {
+  max-width: 500px;
+}
+
+.create-puzzle-form h2,
+.import-puzzle-form h2 {
+  margin-bottom: 1rem;
+}
+
+.import-puzzle-form textarea {
+  font-family: monospace;
+  font-size: 0.8125rem;
+}
+
+/* Primary button style */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
