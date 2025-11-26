@@ -46,14 +46,55 @@ python -m http.server 8080
 
 ### Usage
 
-1. Click "Load Puzzle" to load the sample puzzle
+1. Click "Load Puzzle" to load the sample puzzle or create/import your own
 2. Click on grid cells to cycle through states:
    - Empty (unknown)
    - Green circle (confirmed match)
    - Red X (eliminated)
-3. The system automatically propagates constraints (symmetry, row/column exclusion)
+3. The system automatically propagates constraints (symmetry, row/column exclusion, transitive deductions)
 4. Click "Save Progress" to save your current state
 5. Your progress persists across sessions
+
+### Keyboard Navigation
+
+- **Tab**: Move focus between cells
+- **Arrow keys**: Navigate within a sub-grid (up/down/left/right)
+- **Enter** or **Space**: Cycle cell state (same as clicking)
+
+### Creating Puzzles
+
+1. Click "Load Puzzle" then "Create New Puzzle"
+2. Enter puzzle ID and title
+3. Select number of categories (2-5) and items per category (3-6)
+4. Fill in category names and comma-separated item lists
+5. Click "Create Puzzle"
+
+### Importing Puzzles
+
+1. Click "Load Puzzle" then "Import from File"
+2. Either select a JSON file or paste JSON directly
+3. Click "Import"
+
+Puzzle JSON format:
+```json
+{
+  "id": "my-puzzle",
+  "title": "My Puzzle",
+  "categories": [
+    {
+      "id": "category1",
+      "name": "Category 1",
+      "items": [
+        { "id": "item1", "name": "Item 1" },
+        { "id": "item2", "name": "Item 2" }
+      ]
+    }
+  ],
+  "clues": [
+    { "id": "clue1", "text": "Clue text here" }
+  ]
+}
+```
 
 ## Project Structure
 
@@ -121,6 +162,17 @@ The application follows a minimal-local architecture:
 - **Storage**: Local JSON files (no database required)
 
 The constraint engine is designed as a separable module that can be extracted for reuse in other contexts.
+
+## Browser Compatibility
+
+The frontend uses ES2022 JavaScript modules and modern CSS features. Supported browsers:
+
+- Chrome 80+
+- Firefox 75+
+- Safari 14+
+- Edge 80+
+
+**Note**: The frontend must be served via HTTP (not `file://`) due to ES module CORS restrictions. Use the Python HTTP server or any static file server as shown in the setup instructions.
 
 ## License
 
