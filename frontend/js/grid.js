@@ -78,6 +78,7 @@ function createSubGrid(category1, category2, gridState) {
       cell.addEventListener('click', handleCellClick);
       cell.setAttribute('tabindex', '0');
       cell.addEventListener('keydown', handleCellKeydown);
+      cell.title = getCellTooltip(state, item1.name, item2.name);
       
       row.appendChild(cell);
     }
@@ -94,6 +95,20 @@ function getCellStateFromGrid(gridState, category1, item1, category2, item2) {
   
   const key = makeCellKey(category1, item1, category2, item2);
   return gridState[key] || 'unknown';
+}
+
+function getCellTooltip(state, item1Name, item2Name) {
+  const stateText = {
+    unknown: 'Unknown',
+    confirmed: 'Confirmed',
+    eliminated: 'Eliminated',
+  };
+  const nextAction = {
+    unknown: 'Click to confirm',
+    confirmed: 'Click to eliminate',
+    eliminated: 'Click to reset',
+  };
+  return `${item1Name} + ${item2Name}: ${stateText[state]}\n${nextAction[state]}`;
 }
 
 function makeCellKey(category1, item1, category2, item2) {
@@ -116,6 +131,51 @@ function handleCellKeydown(event) {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     cycleCell(event.target);
+  } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    navigateCell(event.target, event.key);
+  }
+}
+
+function navigateCell(currentCell, direction) {
+  const table = currentCell.closest('table');
+  if (!table) return;
+  
+  const row = currentCell.parentElement;
+  const rows = Array.from(table.querySelectorAll('tr')).filter(r => r.querySelector('.grid-cell'));
+  const rowIndex = rows.indexOf(row);
+  const cells = Array.from(row.querySelectorAll('.grid-cell'));
+  const cellIndex = cells.indexOf(currentCell);
+  
+  let targetCell = null;
+  
+  switch (direction) {
+    case 'ArrowUp':
+      if (rowIndex > 0) {
+        const prevRow = rows[rowIndex - 1];
+        targetCell = prevRow.querySelectorAll('.grid-cell')[cellIndex];
+      }
+      break;
+    case 'ArrowDown':
+      if (rowIndex < rows.length - 1) {
+        const nextRow = rows[rowIndex + 1];
+        targetCell = nextRow.querySelectorAll('.grid-cell')[cellIndex];
+      }
+      break;
+    case 'ArrowLeft':
+      if (cellIndex > 0) {
+        targetCell = cells[cellIndex - 1];
+      }
+      break;
+    case 'ArrowRight':
+      if (cellIndex < cells.length - 1) {
+        targetCell = cells[cellIndex + 1];
+      }
+      break;
+  }
+  
+  if (targetCell) {
+    targetCell.focus();
   }
 }
 
@@ -183,6 +243,21 @@ function getNextState(currentState) {
 function updateCellDisplay(cell, state) {
   cell.classList.remove('unknown', 'confirmed', 'eliminated');
   cell.classList.add(state);
+  
+  const { item1, item2 } = cell.dataset;
+  const puzzle = getPuzzle();
+  if (puzzle) {
+    const item1Name = findItemName(puzzle, cell.dataset.category1, item1);
+    const item2Name = findItemName(puzzle, cell.dataset.category2, item2);
+    cell.title = getCellTooltip(state, item1Name, item2Name);
+  }
+}
+
+function findItemName(puzzle, categoryId, itemId) {
+  const category = puzzle.categories.find(c => c.id === categoryId);
+  if (!category) return itemId;
+  const item = category.items.find(i => i.id === itemId);
+  return item ? item.name : itemId;
 }
 
 function highlightChanges(changes) {

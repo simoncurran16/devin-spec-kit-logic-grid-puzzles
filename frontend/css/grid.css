@@ -55,6 +55,13 @@
 
 .grid-cell:hover {
   background-color: #e0f2fe;
+  transform: scale(1.05);
+  z-index: 1;
+  position: relative;
+}
+
+.grid-cell:active {
+  transform: scale(0.95);
 }
 
 /* Cell states */
